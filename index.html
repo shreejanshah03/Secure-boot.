@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBoot | Advanced Security Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand"><span>◈</span> SECUREBOOT</div>
+    <div class="top-status">
+        <span class="dot"></span>
+        EDUCATIONAL SIMULATION
+    </div>
+    <div id="systemClock">SYSTEM OFFLINE</div>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="side-title">CONTROL PANEL</div>
+        <button class="nav active" data-page="overview">◈ Overview</button>
+        <button class="nav" data-page="boot">▣ Boot Sequence</button>
+        <button class="nav" data-page="security">⬡ Security Services</button>
+        <button class="nav" data-page="network">⌘ Network Monitor</button>
+        <button class="nav" data-page="threats">⚠ Threat Center</button>
+        <button class="nav" data-page="logs">≡ System Logs</button>
+
+        <div class="side-bottom">
+            <div class="mini-label">SYSTEM STATUS</div>
+            <h3 id="sideStatus">OFFLINE</h3>
+            <div class="side-line">
+                <span id="sideDot"></span>
+                <small id="sideMessage">Waiting for startup</small>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <section class="page active" id="overview">
+            <div class="welcome">
+                <div>
+                    <p class="eyebrow">OPERATING SYSTEM SECURITY / SIMULATION</p>
+                    <h1>Security <span>Command Center</span></h1>
+                    <p class="muted">
+                        Monitor the complete startup and security initialization process.
+                    </p>
+                </div>
+                <div class="version">SECUREBOOT OS <b>v2.0</b></div>
+            </div>
+
+            <div class="boot-card">
+                <div class="boot-card-head">
+                    <div>
+                        <p class="eyebrow">SYSTEM INITIALIZATION</p>
+                        <h2 id="mainState">System Powered Off</h2>
+                    </div>
+                    <div class="power-symbol" id="powerSymbol">⏻</div>
+                </div>
+
+                <div class="boot-visual">
+                    <div class="ring" id="ring">
+                        <div class="ring-inner">
+                            <strong id="progress">0%</strong>
+                            <small>BOOT STATUS</small>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="bootDescription" class="center muted">
+                    Press Start Boot to initialize the operating system.
+                </p>
+
+                <div class="progress-track">
+                    <div id="progressBar"></div>
+                </div>
+
+                <div class="boot-actions">
+                    <button class="btn primary" id="startBtn">⏻ START BOOT</button>
+                    <button class="btn" id="pauseBtn" disabled>Ⅱ PAUSE</button>
+                    <button class="btn" id="nextBtn" disabled>NEXT STEP →</button>
+                    <button class="btn danger" id="resetBtn">↻ RESTART</button>
+                </div>
+
+                <div class="step-label">
+                    <span id="stage">Awaiting initialization</span>
+                    <span id="stepNumber">0 / 10</span>
+                </div>
+            </div>
+
+            <div class="metrics">
+                <div class="metric">
+                    <span>SECURITY SERVICES</span>
+                    <strong id="activeCount">0/6</strong>
+                    <small>Activated</small>
+                </div>
+                <div class="metric">
+                    <span>THREATS DETECTED</span>
+                    <strong id="threatCount">0</strong>
+                    <small>Simulation events</small>
+                </div>
+                <div class="metric">
+                    <span>NETWORK STATUS</span>
+                    <strong id="networkStatus">OFFLINE</strong>
+                    <small>Traffic monitoring</small>
+                </div>
+                <div class="metric">
+                    <span>BOOT PROGRESS</span>
+                    <strong id="metricProgress">0%</strong>
+                    <small>Initialization</small>
+                </div>
+            </div>
+
+            <div class="grid-two">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>Initialization Timeline</h3>
+                        <span>LIVE</span>
+                    </div>
+                    <div id="timeline" class="timeline"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>Security Overview</h3>
+                        <span>STATUS</span>
+                    </div>
+                    <div id="overviewServices" class="overview-services"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="boot">
+            <div class="page-heading">
+                <p class="eyebrow">BOOT MANAGEMENT</p>
+                <h1>Boot Sequence</h1>
+                <p class="muted">Hardware initialization through operating system startup.</p>
+            </div>
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>Boot Diagnostic Console</h3>
+                    <span>UEFI / OS</span>
+                </div>
+                <div id="bootTerminal" class="terminal">
+                    <p class="muted">Waiting for boot process...</p>
+                </div>
+            </div>
+            <div class="panel">
+                <h3>Boot Stages</h3>
+                <div id="bootStages" class="boot-stages"></div>
+            </div>
+        </section>
+
+        <section class="page" id="security">
+            <div class="page-heading">
+                <p class="eyebrow">PROTECTION MANAGEMENT</p>
+                <h1>Security Services</h1>
+                <p class="muted">Monitor the activation of essential security mechanisms.</p>
+            </div>
+            <div id="securityGrid" class="security-grid"></div>
+        </section>
+
+        <section class="page" id="network">
+            <div class="page-heading">
+                <p class="eyebrow">NETWORK INTELLIGENCE</p>
+                <h1>Network Monitor</h1>
+                <p class="muted">Visual representation of simulated network traffic.</p>
+            </div>
+            <div class="panel network-panel">
+                <div class="panel-heading">
+                    <h3>Network Topology</h3>
+                    <span id="networkBadge">OFFLINE</span>
+                </div>
+                <div class="network-map">
+                    <svg viewBox="0 0 700 280" id="networkSvg">
+                        <defs>
+                            <filter id="glow">
+                                <feGaussianBlur stdDeviation="4" result="blur"/>
+                                <feMerge>
+                                    <feMergeNode in="blur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <path class="network-line" d="M100 140 L350 140 L600 55"/>
+                        <path class="network-line" d="M350 140 L600 225"/>
+                        <circle class="network-node" cx="100" cy="140" r="33"/>
+                        <circle class="network-node" cx="350" cy="140" r="43"/>
+                        <circle class="network-node" cx="600" cy="55" r="29"/>
+                        <circle class="network-node" cx="600" cy="225" r="29"/>
+                        <text x="100" y="145" text-anchor="middle">PC</text>
+                        <text x="350" y="145" text-anchor="middle">FW</text>
+                        <text x="600" y="60" text-anchor="middle">WEB</text>
+                        <text x="600" y="230" text-anchor="middle">DB</text>
+                        <text x="100" y="195" text-anchor="middle">COMPUTER</text>
+                        <text x="350" y="205" text-anchor="middle">FIREWALL</text>
+                        <text x="600" y="105" text-anchor="middle">INTERNET</text>
+                        <text x="600" y="275" text-anchor="middle">DATABASE</text>
+                    </svg>
+                </div>
+                <p class="muted center" id="networkDescription">
+                    Network monitoring will become available during startup.
+                </p>
+            </div>
+            <div class="metrics">
+                <div class="metric"><span>PACKETS</span><strong id="packets">0</strong></div>
+                <div class="metric"><span>BLOCKED</span><strong id="blocked">0</strong></div>
+                <div class="metric"><span>CONNECTION</span><strong id="connection">OFFLINE</strong></div>
+            </div>
+        </section>
+
+        <section class="page" id="threats">
+            <div class="page-heading">
+                <p class="eyebrow">THREAT INTELLIGENCE</p>
+                <h1>Threat Center</h1>
+                <p class="muted">Run controlled demonstrations of common security threats.</p>
+            </div>
+
+            <div class="grid-two">
+                <div class="panel">
+                    <h3>Malware Detection</h3>
+                    <p class="muted">Simulate a suspicious file entering the system.</p>
+                    <div class="fake-file">📄 suspicious_file.exe</div>
+                    <button class="btn danger full" id="malwareBtn">INJECT SIMULATED MALWARE</button>
+                </div>
+                <div class="panel">
+                    <h3>Unauthorized Network Access</h3>
+                    <p class="muted">Simulate an unauthorized incoming connection.</p>
+                    <div class="fake-file">🌐 UNKNOWN CONNECTION</div>
+                    <button class="btn danger full" id="attackBtn">SIMULATE NETWORK ATTACK</button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>Detection Results</h3>
+                    <span id="threatBadge">NO EVENTS</span>
+                </div>
+                <div id="threatResults" class="results">
+                    No simulated threats detected.
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="logs">
+            <div class="page-heading">
+                <p class="eyebrow">SYSTEM INTELLIGENCE</p>
+                <h1>Event Logs</h1>
+                <p class="muted">Every simulation action is recorded here.</p>
+            </div>
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>Live System Events</h3>
+                    <button class="btn small" id="clearLogs">CLEAR LOGS</button>
+                </div>
+                <div class="terminal" id="eventLogs">
+                    <p class="muted">No events recorded.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="login-overlay" id="loginOverlay">
+            <div class="login-box">
+                <div class="login-icon">🔐</div>
+                <p class="eyebrow">SECURE AUTHENTICATION</p>
+                <h2>System Login</h2>
+                <p class="muted">Enter the demonstration credentials.</p>
+                <label>USERNAME</label>
+                <input id="username" value="admin" placeholder="Username">
+                <label>PASSWORD</label>
+                <input id="password" type="password" placeholder="Password">
+                <button class="btn primary full" id="loginBtn">VERIFY IDENTITY</button>
+                <p id="loginMessage"></p>
+                <small>Demo credentials: admin / Secure123</small>
+            </div>
+        </section>
+
+        <section class="success-overlay" id="successOverlay">
+            <div class="success-box">
+                <div class="success-icon">✓</div>
+                <h1>SYSTEM SECURED</h1>
+                <p>Authentication successful. All simulated security services are active.</p>
+                <button class="btn primary" id="finishBtn">ENTER SYSTEM</button>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
